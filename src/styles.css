@@ -134,14 +134,14 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:aut
 .spinoff-card:hover .spinoff-poster{transform:scale(1.035);filter:brightness(.9) contrast(1.08)}
 .spinoff-card .big{font-size:clamp(2.3rem,4vw,4.5rem);line-height:.88;color:var(--ac2)}
 .spinoff-card .big span{display:block}
-.spinoff-hero{display:grid;grid-template-columns:minmax(12rem,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(2rem,6vw,6rem);margin:0 auto 4rem;max-width:70rem}
-.spinoff-hero>img{width:100%;max-height:34rem;object-fit:cover;object-position:center 28%;border:1px solid #302b21;box-shadow:0 1.5rem 3rem rgba(0,0,0,.4)}
-.spinoff-hero .views{margin:1rem 0}
-.spinoff-hero .mega{font-size:clamp(5rem,12vw,10rem)}
-.spinoff-page .eps{margin-top:3rem}
+.spinoff-hero{margin:0 0 3rem;text-align:left}
+.spinoff-hero .label{margin-bottom:1rem}
+.spinoff-hero .views{margin-top:1rem}
+.spinoff-page .eps{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2rem,4vw,4rem) 2rem;max-width:64rem;margin:3rem auto}
+.spinoff-page .eps .ep,.spinoff-page .eps .ep.e0,.spinoff-page .eps .ep.e1,.spinoff-page .eps .ep.e2{grid-column:auto;margin-top:0}
+.spinoff-page .ep .meta h2{font-size:clamp(1.1rem,2.1vw,1.8rem)}
 .spinoff-page .volume-switch a[aria-current="page"]{color:var(--ac2);border-color:var(--ac)}
-@media(max-width:700px){.spinoff-hero{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:1.5rem}.spinoff-hero .mega{font-size:clamp(3.5rem,12vw,6rem)}}
-@media(max-width:480px){.spinoff-hero{grid-template-columns:1fr;gap:1.5rem}.spinoff-hero>img{max-height:30rem;object-position:center 28%}}
+@media(max-width:540px){.spinoff-page .eps{gap:1.5rem 1rem}}
 @media(max-width:860px){.saga{grid-template-columns:repeat(4,minmax(0,1fr))}.vol1,.vol2{grid-column:span 2}.vol-classified{grid-column:span 1}.vol{min-height:14rem}}
 @media(max-width:540px){.saga{grid-template-columns:1fr 1fr}.vol1,.vol2{grid-column:1/-1;height:11.5rem;min-height:11.5rem}.vol-classified{grid-column:span 1}.vol{min-height:10rem}}
 @media(max-width:380px){.vol1,.vol2{height:13rem;min-height:13rem}}

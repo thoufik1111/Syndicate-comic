@@ -170,12 +170,9 @@ export function Spinoff() {
       <Link to="/spinoff" className="active" aria-current="page">Spinoff</Link>
     </nav>
     <div className="spinoff-hero">
-      <img src={rampageSpinoff} alt="Masked Man spinoff series poster" />
-      <div>
-        <p className="label">Spinoff · In Development</p>
-        <p className="views">{fmt(total)} total views</p>
-        <h1 className="mega"><span>Masked</span><br /><span className="glow">Man</span></h1>
-      </div>
+      <p className="label">Spinoff · In Development</p>
+      <h1 className="mega"><span>Masked</span><br /><span className="glow">Man</span></h1>
+      <p className="views">{fmt(total)} total views</p>
     </div>
     <div className="eps">{spinoffEpisodes.map((episode, i) => {
       const card = <>
