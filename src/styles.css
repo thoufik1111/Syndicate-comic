@@ -127,7 +127,21 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:aut
 .vol2-title-line{white-space:nowrap}
 .vol-classified{min-width:0}
 .veil{background:repeating-linear-gradient(135deg,#0d0d0d 0 14px,#101010 14px 28px);color:var(--mute)}.veil .big{filter:blur(2.5px)}
-.spinoff{max-width:42rem}.spinoff-card{min-height:19rem}
+.spinoff{max-width:42rem}.spinoff-card{position:relative;isolation:isolate;min-height:19rem;overflow:hidden;background:#100f0c}
+.spinoff-card::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(8,8,8,.82),rgba(8,8,8,.48) 58%,rgba(8,8,8,.2)),linear-gradient(to top,rgba(8,8,8,.8),transparent 70%)}
+.spinoff-card>*:not(.spinoff-poster){position:relative;z-index:2}
+.spinoff-poster{position:absolute;inset:0;z-index:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 35%;filter:brightness(.72) contrast(1.05);opacity:.78;transition:transform .8s,filter .6s}
+.spinoff-card:hover .spinoff-poster{transform:scale(1.035);filter:brightness(.9) contrast(1.08)}
+.spinoff-card .big{font-size:clamp(2.3rem,4vw,4.5rem);line-height:.88;color:var(--ac2)}
+.spinoff-card .big span{display:block}
+.spinoff-hero{display:grid;grid-template-columns:minmax(12rem,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(2rem,6vw,6rem);margin:0 auto 4rem;max-width:70rem}
+.spinoff-hero>img{width:100%;max-height:34rem;object-fit:cover;object-position:center 28%;border:1px solid #302b21;box-shadow:0 1.5rem 3rem rgba(0,0,0,.4)}
+.spinoff-hero .views{margin:1rem 0}
+.spinoff-hero .mega{font-size:clamp(5rem,12vw,10rem)}
+.spinoff-page .eps{margin-top:3rem}
+.spinoff-page .volume-switch a[aria-current="page"]{color:var(--ac2);border-color:var(--ac)}
+@media(max-width:700px){.spinoff-hero{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:1.5rem}.spinoff-hero .mega{font-size:clamp(3.5rem,12vw,6rem)}}
+@media(max-width:480px){.spinoff-hero{grid-template-columns:1fr;gap:1.5rem}.spinoff-hero>img{max-height:30rem;object-position:center 28%}}
 @media(max-width:860px){.saga{grid-template-columns:repeat(4,minmax(0,1fr))}.vol1,.vol2{grid-column:span 2}.vol-classified{grid-column:span 1}.vol{min-height:14rem}}
 @media(max-width:540px){.saga{grid-template-columns:1fr 1fr}.vol1,.vol2{grid-column:1/-1;height:11.5rem;min-height:11.5rem}.vol-classified{grid-column:span 1}.vol{min-height:10rem}}
 @media(max-width:380px){.vol1,.vol2{height:13rem;min-height:13rem}}

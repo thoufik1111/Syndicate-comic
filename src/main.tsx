@@ -1,7 +1,7 @@
 import { StrictMode, useEffect, useState, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route, NavLink, Link, useLocation } from 'react-router-dom'
-import { Home, Volume, Reader, Universe, Dossier, Charts, About } from './pages'
+import { Home, Volume, Spinoff, Reader, Universe, Dossier, Charts, About } from './pages'
 import './styles.css'
 
 function Sparks() {
@@ -79,7 +79,7 @@ function Shell() {
     </header>
     <main id="main" key={pathname.startsWith('/read') ? 'r' : pathname}>
       <Routes>
-        <Route path="/" element={<Home />} /><Route path="/volume/:v" element={<Volume />} />
+        <Route path="/" element={<Home />} /><Route path="/volume/:v" element={<Volume />} /><Route path="/spinoff" element={<Spinoff />} />
         <Route path="/read/:ep" element={<Reader />} /><Route path="/universe" element={<Universe />} />
         <Route path="/universe/:slug" element={<Dossier />} /><Route path="/charts" element={<Charts />} /><Route path="/leaderboard" element={<Charts />} /><Route path="/reviews" element={<Charts />} /><Route path="/archive" element={<Charts />} />
         <Route path="/about" element={<About />} /><Route path="*" element={<About />} />

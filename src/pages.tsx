@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, FormEvent } from 'react'
 import { Link, useParams, Navigate } from 'react-router-dom'
-import { episodes, volumeTwoEpisodes, episodeAssets, volumes, characters, charArt, Char } from './data'
+import { episodes, volumeTwoEpisodes, spinoffEpisodes, episodeAssets, volumes, characters, charArt, Char } from './data'
 import heroBg from './assets/hero.png'
 import cityBg from './assets/city-bg.jpeg'
+import rampageSpinoff from './assets/rampage spinoff.jpeg'
 import guardiansLineup from '../Guardians shitout.jpeg'
 import universeMap from '../Syndicate universe worldmap.jpeg'
 import { getViews, hit, fmt, getNotes, postNote, Note, live, useMeta } from './lib'
@@ -82,7 +83,7 @@ export function Home() {
     </section>
     <section className="sec"><Reveal><h2 className="huge">The <span className="glow">Spinoff</span></h2></Reveal>
       <div className="spinoff">
-        <div className="vol veil spinoff-card"><span className="label">Spinoff</span><b className="big">{CLS}</b><span>Coming soon</span></div>
+        <Link to="/spinoff" className="vol spinoff-card"><img src={rampageSpinoff} alt="" aria-hidden="true" className="spinoff-poster" /><span className="label">Spinoff · In Development</span><b className="big"><span>Masked</span><span>Man</span></b><span>01 episode ready — explore the series →</span></Link>
       </div>
     </section>
     <section className="sec"><Reveal><h2 className="huge">The <span className="glow">Guardians</span></h2></Reveal>
@@ -120,6 +121,7 @@ export function Volume() {
     <nav className="volume-switch" aria-label="Choose a volume">
       <Link to="/volume/1" className={!isVolumeTwo ? 'active' : ''} aria-current={!isVolumeTwo ? 'page' : undefined}>Volume I</Link>
       <Link to="/volume/2" className={isVolumeTwo ? 'active' : ''} aria-current={isVolumeTwo ? 'page' : undefined}>Volume II</Link>
+      <Link to="/spinoff">Spinoff</Link>
     </nav>
     <p className="label">{isVolumeTwo ? 'Volume II · Complete' : 'Volume I · Complete'}</p>
     <h1 className="mega">{isVolumeTwo ? <><span className="vol2-title-line">A Hollow</span><br /><span className="glow">Triumph</span></> : <>The<br /><span className="glow">Beginning</span></>}</h1>
@@ -154,6 +156,45 @@ export function Volume() {
         : <Link key={e.n} to={`/read/${e.n}`} className={`ep e${i % 3}`} onMouseEnter={epSparks}>{card}</Link>
       })}</div>}
     {!isVolumeTwo && <Feedback />}
+  </section>
+}
+
+export function Spinoff() {
+  const [views, setViews] = useViews(), epSparks = useEpSparks()
+  const total = spinoffEpisodes.reduce((sum, episode) => sum + (views[episode.n] ?? 0), 0)
+  useMeta('Masked Man — Spinoff', 'Read The Man Behind the Mask, the first episode in the Masked Man spinoff series.')
+  return <section className="sec page spinoff-page">
+    <nav className="volume-switch" aria-label="Choose a series">
+      <Link to="/volume/1">Volume I</Link>
+      <Link to="/volume/2">Volume II</Link>
+      <Link to="/spinoff" className="active" aria-current="page">Spinoff</Link>
+    </nav>
+    <div className="spinoff-hero">
+      <img src={rampageSpinoff} alt="Masked Man spinoff series poster" />
+      <div>
+        <p className="label">Spinoff · In Development</p>
+        <p className="views">{fmt(total)} total views</p>
+        <h1 className="mega"><span>Masked</span><br /><span className="glow">Man</span></h1>
+      </div>
+    </div>
+    <div className="eps">{spinoffEpisodes.map((episode, i) => {
+      const card = <>
+        <div className="frame">{episode.ready
+          ? <Img src={episode.poster} alt={`${episode.title} poster`} ratio="2/3" />
+          : <div className="ep-coming-placeholder" aria-hidden="true" />}</div>
+        <div className="meta"><span className="num">{String(episode.episodeNumber).padStart(2, '0')}</span>
+          <h2>{episode.ready ? episode.title : 'Coming soon'}</h2>
+          {episode.ready && <><Views n={views[episode.n] ?? 0} /><span className="more">Read episode →</span></>}
+        </div>
+      </>
+      return episode.ready
+        ? <a key={episode.n} href={episode.pdf} target="_blank" rel="noopener noreferrer" className={`ep e${i % 3}`} onMouseEnter={epSparks} onClick={() => {
+          void hit(episode.n).then(count => {
+            if (count !== null) setViews(current => ({ ...current, [episode.n]: count }))
+          })
+        }}>{card}</a>
+        : <article key={episode.n} className={`ep e${i % 3} ep-locked`} aria-label={`Spinoff episode ${episode.episodeNumber}, coming soon`}>{card}</article>
+    })}</div>
   </section>
 }
 
@@ -219,30 +260,29 @@ export function Dossier() {
 
 export function Charts() {
   const [views] = useViews()
-  useMeta('Episode Charts', 'See the top 10 most-read episodes across Volumes I and II of Guardians Syndicate.')
+  useMeta('Episode Charts', 'See the top 10 most-read episodes across Guardians Syndicate volumes and the Masked Man spinoff.')
   const rankedEpisodes = [
-    ...episodes.map(episode => ({ episode, volume: 'Volume I' })),
-    ...volumeTwoEpisodes.filter(episode => episode.ready).map(episode => ({ episode, volume: 'Volume II' })),
+    ...episodes.map(episode => ({ episode, series: 'Volume I', episodeNumber: episode.n, kind: 'volume' as const })),
+    ...volumeTwoEpisodes.filter(episode => episode.ready).map(episode => ({ episode, series: 'Volume II', episodeNumber: episode.n - 10, kind: 'volume' as const })),
+    ...spinoffEpisodes.filter(episode => episode.ready).map(episode => ({ episode, series: 'Spinoff', episodeNumber: episode.episodeNumber, kind: 'spinoff' as const })),
   ].sort((a, b) => (views[b.episode.n] ?? 0) - (views[a.episode.n] ?? 0) || a.episode.n - b.episode.n).slice(0, 10)
 
   return <section className="sec page charts-page">
-    <p className="label">Volumes I &amp; II · Top 10 most read</p>
+    <p className="label">All series · Top 10 most read</p>
     <h1 className="mega">Episode<br /><span className="glow">Charts</span></h1>
     <p className="lede">The community’s most-read episodes, ranked by reader views.</p>
     <div className="episode-charts-wrap">
       <ol className="episode-charts" aria-label="Episodes ranked by views">
-        {rankedEpisodes.map(({ episode, volume }, index) => {
-          const isVolumeTwo = volume === 'Volume II'
-          const episodeNumber = episode.n > 10 ? episode.n - 10 : episode.n
-          const label = `Read ${volume}, episode ${episodeNumber}: ${episode.title}`
-          const readLink = (children: React.ReactNode, className?: string) => isVolumeTwo
+        {rankedEpisodes.map(({ episode, series, episodeNumber, kind }, index) => {
+          const label = `Read ${series}, episode ${episodeNumber}: ${episode.title}`
+          const readLink = (children: React.ReactNode, className?: string) => kind !== 'volume' || series === 'Volume II'
             ? <a href={episode.pdf} target="_blank" rel="noopener noreferrer" aria-label={label} className={className} onClick={() => { void hit(episode.n) }}>{children}</a>
             : <Link to={`/read/${episode.n}`} aria-label={label} className={className}>{children}</Link>
           return (
             <li key={episode.n}>
               <span className="charts-rank">{String(index + 1).padStart(2, '0')}</span>
               {readLink(<img src={episode.poster} alt="" loading="lazy" decoding="async" />, 'charts-poster')}
-              <span className="label">{volume} · Episode {String(episodeNumber).padStart(2, '0')}</span>
+              <span className="label">{series} · Episode {String(episodeNumber).padStart(2, '0')}</span>
               <h2>{readLink(episode.title)}</h2>
               <strong>{fmt(views[episode.n] ?? 0)}<span> views</span></strong>
             </li>

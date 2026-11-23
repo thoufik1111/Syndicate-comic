@@ -30,11 +30,25 @@ export const volumeTwoEpisodes: Episode[] = Array.from({ length: 9 }, (_, i) => 
   const poster = Object.entries(volumeTwoPosterFiles).find(([path]) => new RegExp(`/ep${n}\\.(png|jpe?g|webp)$`, 'i').test(path))?.[1]
   return {
     n,
-    title: i === 0 ? 'Rebuild Ashton' : i === 1 ? 'Past Joins Us' : i === 2 ? "MGen83'" : i === 3 ? 'BLACKOUT' : i === 4 ? 'THE COSMIC KEY' : i === 5 ? 'I AM TIME' : i === 6 ? 'APEX BREACH' : i === 7 ? 'HAZARD TALE' : `Episode ${i + 1}`,
+    title: i === 0 ? 'Rebuild Ashton' : i === 1 ? 'Past Joins Us' : i === 2 ? "MGen83'" : i === 3 ? 'BLACKOUT' : i === 4 ? 'THE COSMIC KEY' : i === 5 ? 'I AM TIME' : i === 6 ? 'APEX BREACH' : i === 7 ? 'HAZARD TALE' : 'TERROR SQUAD',
     desc: '',
     pdf: n === 12 ? '/episodes/12/ep2.pdf' : `/episodes/${n}/ep${n}.pdf`,
     poster: poster ?? '',
     ready: !!poster,
+  }
+})
+export type SpinoffEpisode = Episode & { episodeNumber: number }
+export const spinoffEpisodes: SpinoffEpisode[] = Array.from({ length: 4 }, (_, i) => {
+  const episodeNumber = i + 1
+  const ready = episodeNumber === 1
+  return {
+    n: 100 + episodeNumber,
+    episodeNumber,
+    title: ready ? 'THE MAN BEHIND THE MASK' : `Episode ${episodeNumber}`,
+    desc: '',
+    pdf: ready ? '/spinoff%20-%20rampage/01/Masked%20man%20ep1.pdf' : undefined,
+    poster: ready ? '/spinoff%20-%20rampage/01/masked%20man%20ep1.jpeg' : '',
+    ready,
   }
 })
 export function episodeAssets(n: number) {
