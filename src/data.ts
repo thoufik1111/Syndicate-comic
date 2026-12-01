@@ -40,14 +40,14 @@ export const volumeTwoEpisodes: Episode[] = Array.from({ length: 9 }, (_, i) => 
 export type SpinoffEpisode = Episode & { episodeNumber: number }
 export const spinoffEpisodes: SpinoffEpisode[] = Array.from({ length: 4 }, (_, i) => {
   const episodeNumber = i + 1
-  const ready = episodeNumber === 1
+  const ready = episodeNumber <= 2
   return {
     n: 100 + episodeNumber,
     episodeNumber,
-    title: ready ? 'THE MAN BEHIND THE MASK' : `Episode ${episodeNumber}`,
+    title: episodeNumber === 1 ? 'THE MAN BEHIND THE MASK' : episodeNumber === 2 ? 'KING OF DEN' : `Episode ${episodeNumber}`,
     desc: '',
-    pdf: ready ? '/spinoff%20-%20rampage/01/Masked%20man%20ep1.pdf' : undefined,
-    poster: ready ? '/spinoff%20-%20rampage/01/masked%20man%20ep1.jpeg' : '',
+    pdf: ready ? `/spinoff%20-%20rampage/${String(episodeNumber).padStart(2, '0')}/Masked%20man%20ep${episodeNumber}.pdf` : undefined,
+    poster: ready ? `/spinoff%20-%20rampage/${String(episodeNumber).padStart(2, '0')}/masked%20man%20ep${episodeNumber}.jpeg` : '',
     ready,
   }
 })
