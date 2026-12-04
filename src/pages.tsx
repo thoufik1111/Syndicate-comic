@@ -162,7 +162,7 @@ export function Volume() {
 export function Spinoff() {
   const [views, setViews] = useViews(), epSparks = useEpSparks()
   const total = spinoffEpisodes.reduce((sum, episode) => sum + (views[episode.n] ?? 0), 0)
-  useMeta('Masked Man — Spinoff', 'Read The Man Behind the Mask and King of Den, the first two episodes in the Masked Man spinoff series.')
+  useMeta('Masked Man — Spinoff', 'Read The Man Behind the Mask, King of Den, and Untold Assignment in the Masked Man spinoff series.')
   return <section className="sec page spinoff-page">
     <nav className="volume-switch" aria-label="Choose a series">
       <Link to="/volume/1">Volume I</Link>
