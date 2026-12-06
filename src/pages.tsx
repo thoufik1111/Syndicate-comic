@@ -104,8 +104,24 @@ export function Home() {
 }
 
 export function Status() {
+  const timeline = [
+    ...volumes.slice(0, 2).map(v => ({ key: `volume-${v.n}`, label: `Volume ${['', 'I', 'II'][v.n]}`, title: v.status, status: '', href: `/volume/${v.n}` })),
+    { key: 'masked-man', label: 'Spinoff', title: 'Masked Man', status: 'Complete', href: '/spinoff' },
+    ...volumes.slice(2).map(v => ({ key: `volume-${v.n}`, label: `Volume ${['', '', '', 'III', 'IV'][v.n]}`, title: v.status, status: '', href: '' })),
+  ]
   return <section className="sec status"><Reveal><h2 className="huge">The complete story is <span className="glow">ready.</span></h2></Reveal>
-    <ol>{volumes.map(v => <li key={v.n}><span className="label">Volume {v.n}</span><b className="big">{v.status}</b></li>)}<li><span className="label">Masked Man Spinoff</span><b className="big">Complete</b></li></ol></section>
+    <ol className="story-timeline" aria-label="Guardians Syndicate story timeline">
+      {timeline.map((item, index) => {
+        const content = <><span className="story-timeline-label">{item.label}</span><b>{item.title}</b>{item.status && <span className="story-timeline-status">{item.status}</span>}{item.href && <span className="story-timeline-action">Read now →</span>}</>
+        return <li key={item.key} className={`story-timeline-item${index === 2 ? ' below' : ''}`}>
+          <span className="story-timeline-node" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          {item.href
+            ? <Link className="story-timeline-card" to={item.href}>{content}</Link>
+            : <div className="story-timeline-card">{content}</div>}
+        </li>
+      })}
+    </ol>
+  </section>
 }
 
 export function Volume() {
