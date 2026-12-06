@@ -44,8 +44,9 @@ function useEpSparks() {
 }
 
 export function Home() {
-  useMeta('Home', 'Guardians Syndicate is an original comic universe. Volumes I and II, 18 episodes, are complete and free to read.')
+  useMeta('Home', 'The complete Guardians Syndicate story is ready to read, including the Masked Man spin-off.')
   const [views] = useViews(), total = Object.values(views).reduce((a, b) => a + b, 0), bg = useRef<HTMLDivElement>(null)
+  const homeGuardians = characters.filter(c => c.kind === 'guardian' && c.showOnHome !== false)
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const f = () => bg.current && (bg.current.style.transform = `translate3d(0,${Math.min(scrollY, 900) * .18}px,0) scale(1.08)`)
@@ -57,7 +58,7 @@ export function Home() {
         <img src={heroBg} alt="" aria-hidden="true" className="hero-img" />
       </div>
       <div className="hero-in">
-        <p className="label">Vol. 01–02 / Guardians Archive / 2026</p>
+        <p className="label">Complete Saga / Masked Man / 2026</p>
         <h1 className="mega">Guardians<br /><span className="glow">Syndicate</span></h1>
         <p className="tag">A world doesn't need heroes.<br />Until it has monsters.</p>
         <div className="row"><Link className="btn" to="/volume/2">Read Volumes</Link><Link className="btn ghost" to="/universe">Explore the universe</Link></div>
@@ -65,12 +66,12 @@ export function Home() {
     </section>
     <section className="sec intro"><Reveal>
       <h2 className="huge">Every hero has an origin.<br />Every villain has a reason.<br />Every war leaves <span className="glow">something behind.</span></h2>
-      <p className="lede">Guardians Syndicate is an original comic universe. Volumes I and II, 18 episodes in total, are complete and free to read here.</p>
+      <p className="lede">The complete Guardians Syndicate story is ready. Explore the saga and the Masked Man spin-off, free to read here.</p>
     </Reveal>
       <dl className="stats">
-        {[['18', 'Episodes'], ['06', 'Guardians'], ['02', 'Volumes'], ['02', 'Universe']].map(([n, l]) => <div key={l}><dt>{n}</dt><dd>{l}</dd></div>)}
+        {[['22', 'Episodes'], ['06', 'Guardians'], ['02', 'Volumes'], ['03', 'Universe']].map(([n, l]) => <div key={l}><dt>{n}</dt><dd>{l}</dd></div>)}
       </dl>
-      {live && total > 0 && <p className="label">{fmt(total)} total reads across Volumes I &amp; II</p>}
+      {live && total > 0 && <p className="label">{fmt(total)} total reads across the complete story</p>}
     </section>
     <section className="sec"><Reveal><h2 className="huge">The <span className="glow">Saga</span></h2></Reveal>
       <div className="saga">
@@ -83,13 +84,13 @@ export function Home() {
     </section>
     <section className="sec"><Reveal><h2 className="huge">The <span className="glow">Spinoff</span></h2></Reveal>
       <div className="spinoff">
-        <Link to="/spinoff" className="vol spinoff-card"><img src={rampageSpinoff} alt="" aria-hidden="true" className="spinoff-poster" /><span className="label">Spinoff · In Development</span><b className="big"><span>Masked</span><span>Man</span></b><span>01 episode ready — explore the series →</span></Link>
+        <Link to="/spinoff" className="vol spinoff-card"><img src={rampageSpinoff} alt="" aria-hidden="true" className="spinoff-poster" /><span className="label">Spinoff · Complete</span><b className="big"><span>Masked</span><span>Man</span></b><span>04 episodes — read now →</span></Link>
       </div>
     </section>
     <section className="sec"><Reveal><h2 className="huge">The <span className="glow">Guardians</span></h2></Reveal>
       <div className="strip scroll" aria-label="Guardians">
         <div className="strip-track">
-          {[...characters.filter(c => c.kind === 'guardian'), ...characters.filter(c => c.kind === 'guardian')].map((c, i) => (
+          {[...homeGuardians, ...homeGuardians].map((c, i) => (
             <div key={i} className="strip-item" style={{flex:'0 0 clamp(11rem,19vw,17rem)'}}>
               <Link className="character-card" to={`/universe/${c.slug}`}><Img src={charArt(c.slug)} alt={`${c.name} artwork`} ratio="3/4" /><b>{c.name}</b>{c.alias && <small>{c.alias}</small>}</Link>
             </div>
@@ -103,8 +104,8 @@ export function Home() {
 }
 
 export function Status() {
-  return <section className="sec status"><Reveal><h2 className="huge">The story is only <span className="glow">beginning.</span></h2></Reveal>
-    <ol>{volumes.map(v => <li key={v.n}><span className="label">Volume {v.n}</span><b className="big">{v.status}</b></li>)}</ol></section>
+  return <section className="sec status"><Reveal><h2 className="huge">The complete story is <span className="glow">ready.</span></h2></Reveal>
+    <ol>{volumes.map(v => <li key={v.n}><span className="label">Volume {v.n}</span><b className="big">{v.status}</b></li>)}<li><span className="label">Masked Man Spinoff</span><b className="big">Complete</b></li></ol></section>
 }
 
 export function Volume() {
@@ -170,7 +171,7 @@ export function Spinoff() {
       <Link to="/spinoff" className="active" aria-current="page">Spinoff</Link>
     </nav>
     <div className="spinoff-hero">
-      <p className="label">Spinoff · In Development</p>
+      <p className="label">Spinoff · Complete · 04 episodes</p>
       <h1 className="mega"><span>Masked</span><br /><span className="glow">Man</span></h1>
       <p className="views">{fmt(total)} total views</p>
     </div>
@@ -227,7 +228,7 @@ export function Universe() {
   return <section className="sec page universe-page">
     <img src={cityBg} aria-hidden="true" className="universe-bg" alt="" />
     <p className="label">Encyclopedia</p><h1 className="mega">The<br /><span className="glow">Universe</span></h1>
-    {grp('guardian', 'Guardians')}{grp('villain', 'Villains')}
+    {grp('guardian', 'Guardians')}{grp('villain', 'Villains')}{grp('other', 'Others')}
     <p className="label">People · Locations · Events — archive opens with Volume II</p>
   </section>
 }
@@ -249,7 +250,7 @@ export function Dossier() {
       <Img src={charArt(c.slug)} alt={`${c.name} artwork`} ratio="3/4" />
       {credit && <p className="credit">inspired by {credit}</p>}
     </div>
-    <div><p className="label">{c.kind === 'guardian' ? 'Guardian' : 'Villain'} dossier</p><h1 className="mega">{c.name}</h1>
+    <div><p className="label">{c.kind === 'guardian' ? 'Guardian' : c.kind === 'villain' ? 'Villain' : 'Other'} dossier</p><h1 className="mega">{c.name}</h1>
       {c.desc && <p className="lede" style={{marginBottom:'2rem'}}>{c.desc}</p>}
       <dl>{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd className={v && v !== 'Unknown' ? '' : 'cls'}>{v && v !== 'Unknown' ? v : CLS}</dd></div>)}</dl>
       <Link className="btn ghost" to="/universe">All characters</Link></div></section>
@@ -447,13 +448,24 @@ export function About() {
             <Link className="about-text-link" to="/volume/2">Read Volume II <span aria-hidden="true">→</span></Link>
           </div>
         </article>
+        <article className="about-volume">
+          <div className="about-volume-no">03</div>
+          <div>
+            <p className="label">A darker side of the Syndicate universe / Complete</p>
+            <h3>Masked Man — Spin-Off</h3>
+            <p>Set within the Syndicate universe, this four-episode spin-off shifts its focus away from the Guardians and into the hidden criminal underworld operating across the US Republic. A mysterious assassin known as Rampage becomes the centre of a dangerous pursuit as powerful underground organisations attempt to uncover his identity and the truth behind his past.</p>
+            <p>As the story unfolds, the boundaries between personal motives and larger criminal operations begin to blur. Through fragmented memories, unexpected encounters and a growing web of connections, the narrative explores a darker side of the world beyond the Guardians’ battles.</p>
+            <p>Expanding the main universe through new characters, locations and criminal networks, <em>Masked Man</em> offers a different perspective on the events shaping the Syndicate world—and reveals that some of its greatest threats exist far beyond what the heroes can see.</p>
+            <Link className="about-text-link" to="/spinoff">Read Masked Man <span aria-hidden="true">→</span></Link>
+          </div>
+        </article>
       </section>
 
       <section className="about-longform">
         <p className="label">But this is only the beginning</p>
         <h2 className="huge">A long-form universe.<br /><span className="glow">Consequences that last.</span></h2>
         <p>Story Book is designed to grow beyond one villain, one battle or one city. Every volume changes the world a little. Characters grow, relationships evolve, mysteries appear, and choices made now can matter much later. The story will gradually expand from a superhero conflict in one city into something much larger—but those answers belong to the story itself.</p>
-        <p className="about-last-line">For now, there is only one thing you need to know:<br /><strong>The story has already begun.</strong></p>
+        <p className="about-last-line">Every chapter is ready to explore:<br /><strong>The story is here.</strong></p>
       </section>
 
       <section className="about-why">
