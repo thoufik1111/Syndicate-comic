@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, FormEvent } from 'react'
 import { Link, useParams, Navigate } from 'react-router-dom'
-import { episodes, volumeTwoEpisodes, spinoffEpisodes, episodeAssets, volumes, characters, charArt, Char } from './data'
+import { episodes, volumeTwoEpisodes, volumeThreeEpisodes, spinoffEpisodes, episodeAssets, volumes, characters, charArt, Char } from './data'
 import heroBg from './assets/hero.png'
 import cityBg from './assets/city-bg.jpeg'
 import rampageSpinoff from './assets/rampage spinoff.jpeg'
@@ -44,7 +44,7 @@ function useEpSparks() {
 }
 
 export function Home() {
-  useMeta('Home', 'The complete Guardians Syndicate story is ready to read, including the Masked Man spin-off.')
+  useMeta('Home', 'Guardians Syndicate continues with Volume III: The Infinite Consequence. Episode 1 is out, alongside the complete first two volumes and Masked Man spin-off.')
   const [views] = useViews(), total = Object.values(views).reduce((a, b) => a + b, 0), bg = useRef<HTMLDivElement>(null)
   const homeGuardians = characters.filter(c => c.kind === 'guardian' && c.showOnHome !== false)
   useEffect(() => {
@@ -66,10 +66,10 @@ export function Home() {
     </section>
     <section className="sec intro"><Reveal>
       <h2 className="huge">Every hero has an origin.<br />Every villain has a reason.<br />Every war leaves <span className="glow">something behind.</span></h2>
-      <p className="lede">The complete Guardians Syndicate story is ready. Explore the saga and the Masked Man spin-off, free to read here.</p>
+      <p className="lede">The story continues with Volume III. Explore its first episode alongside the complete first two volumes and the Masked Man spin-off, free to read here.</p>
     </Reveal>
       <dl className="stats">
-        {[['22', 'Episodes'], ['06', 'Guardians'], ['02', 'Volumes'], ['03', 'Universe']].map(([n, l]) => <div key={l}><dt>{n}</dt><dd>{l}</dd></div>)}
+        {[['23', 'Episodes'], ['06', 'Guardians'], ['03', 'Volumes'], ['03', 'Universe']].map(([n, l]) => <div key={l}><dt>{n}</dt><dd>{l}</dd></div>)}
       </dl>
       {live && total > 0 && <p className="label">{fmt(total)} total reads across the complete story</p>}
     </section>
@@ -79,7 +79,9 @@ export function Home() {
           ? <Link key={v.n} to="/volume/1" className="vol vol1"><img src={guardiansLineup} alt="" aria-hidden="true" className="vol1-poster" /><span className="label">Volume I · Complete</span><b className="big">{v.name}</b><span>{v.note} — read now →</span></Link>
           : v.n === 2
             ? <Link key={v.n} to="/volume/2" className="vol vol2"><img src={heroBg} alt="" aria-hidden="true" className="vol2-poster" /><span className="label">Volume II · Complete</span><b className="big">{v.name}</b><span>{v.note} — read now →</span></Link>
-          : <div key={v.n} className="vol veil vol-classified"><span className="label">Volume {v.n}</span><b className="big">{v.status}</b><span>Coming soon</span></div>)}
+            : v.n === 3
+              ? <Link key={v.n} to="/volume/3" className="vol vol3"><span className="label">Volume III · In Development</span><b className="big"><span>THE INFINITE</span><span className="glow">CONSEQUENCE</span></b><span>Episode 1 is out — read now →</span></Link>
+              : <div key={v.n} className="vol veil vol-classified"><span className="label">Volume {v.n}</span><b className="big">{v.status}</b><span>Coming soon</span></div>)}
       </div>
     </section>
     <section className="sec"><Reveal><h2 className="huge">The <span className="glow">Spinoff</span></h2></Reveal>
@@ -107,9 +109,9 @@ export function Status() {
   const timeline = [
     ...volumes.slice(0, 2).map(v => ({ key: `volume-${v.n}`, label: `Volume ${['', 'I', 'II'][v.n]}`, title: v.status, status: '', href: `/volume/${v.n}` })),
     { key: 'masked-man', label: 'Spinoff', title: 'Masked Man', status: 'Complete', href: '/spinoff' },
-    ...volumes.slice(2).map(v => ({ key: `volume-${v.n}`, label: `Volume ${['', '', '', 'III', 'IV'][v.n]}`, title: v.status, status: '', href: '' })),
+    ...volumes.slice(2).map(v => ({ key: `volume-${v.n}`, label: `Volume ${['', '', '', 'III', 'IV'][v.n]}`, title: v.n === 3 ? 'In Development' : v.status, status: v.n === 3 ? 'Episode 1 is out' : '', href: v.n === 3 ? '/volume/3' : '' })),
   ]
-  return <section className="sec status"><Reveal><h2 className="huge">The complete story is <span className="glow">ready.</span></h2></Reveal>
+  return <section className="sec status"><Reveal><h2 className="huge">The story moves <span className="glow">forward.</span></h2></Reveal>
     <ol className="story-timeline" aria-label="Guardians Syndicate story timeline">
       {timeline.map((item, index) => {
         const content = <><span className="story-timeline-label">{item.label}</span><b>{item.title}</b>{item.status && <span className="story-timeline-status">{item.status}</span>}{item.href && <span className="story-timeline-action">Read now →</span>}</>
@@ -127,24 +129,29 @@ export function Status() {
 export function Volume() {
   const { v } = useParams(); const [views, setViews] = useViews(), epSparks = useEpSparks()
   const isVolumeTwo = v === '2'
-  useMeta(isVolumeTwo ? 'Volume II — A Hollow Triumph' : 'Volume I — The Beginning', isVolumeTwo
-    ? 'Read all nine complete episodes of A Hollow Triumph, Volume II of Guardians Syndicate.'
-    : 'Read all nine episodes of Guardians Syndicate Volume I: The Beginning.')
-  if (v !== '1' && !isVolumeTwo) return <section className="sec page"><h1 className="mega">Volume {v}</h1><p className="lede">{CLS}. Nothing is public yet.</p></section>
-  const total = Object.values(views).reduce((a, b) => a + b, 0)
-  const volumeTwoTotal = volumeTwoEpisodes.reduce((sum, episode) => sum + (views[episode.n] ?? 0), 0)
-  const title = isVolumeTwo ? 'A Hollow Triumph' : 'The Beginning'
+  const isVolumeThree = v === '3'
+  const selectedEpisodes = isVolumeThree ? volumeThreeEpisodes : isVolumeTwo ? volumeTwoEpisodes : episodes
+  useMeta(isVolumeThree ? 'Volume III — The Infinite Consequence' : isVolumeTwo ? 'Volume II — A Hollow Triumph' : 'Volume I — The Beginning', isVolumeThree
+    ? 'Read the first available episode of The Infinite Consequence, Volume III of Guardians Syndicate.'
+    : isVolumeTwo ? 'Read all nine complete episodes of A Hollow Triumph, Volume II of Guardians Syndicate.'
+      : 'Read all nine episodes of Guardians Syndicate Volume I: The Beginning.')
+  if (v !== '1' && !isVolumeTwo && !isVolumeThree) return <section className="sec page"><h1 className="mega">Volume {v}</h1><p className="lede">{CLS}. Nothing is public yet.</p></section>
+  const total = selectedEpisodes.reduce((sum, episode) => sum + (views[episode.n] ?? 0), 0)
   return <section className="sec page">
-    <nav className="volume-switch" aria-label="Choose a volume">
-      <Link to="/volume/1" className={!isVolumeTwo ? 'active' : ''} aria-current={!isVolumeTwo ? 'page' : undefined}>Volume I</Link>
+    <nav className="volume-switch" aria-label="Choose a series">
+      <Link to="/volume/1" className={!isVolumeTwo && !isVolumeThree ? 'active' : ''} aria-current={!isVolumeTwo && !isVolumeThree ? 'page' : undefined}>Volume I</Link>
       <Link to="/volume/2" className={isVolumeTwo ? 'active' : ''} aria-current={isVolumeTwo ? 'page' : undefined}>Volume II</Link>
       <Link to="/spinoff">Spinoff</Link>
+      <Link to="/volume/3" className={isVolumeThree ? 'active' : ''} aria-current={isVolumeThree ? 'page' : undefined}>Volume III</Link>
     </nav>
-    <p className="label">{isVolumeTwo ? 'Volume II · Complete' : 'Volume I · Complete'}</p>
-    <h1 className="mega">{isVolumeTwo ? <><span className="vol2-title-line">A Hollow</span><br /><span className="glow">Triumph</span></> : <>The<br /><span className="glow">Beginning</span></>}</h1>
-    {live && <p className="views">{fmt(isVolumeTwo ? volumeTwoTotal : total)} total views</p>}
-    {isVolumeTwo
-      ? <div className="eps">{volumeTwoEpisodes.map((e, i) => {
+    <p className="label">{isVolumeThree ? 'Volume III · In Development' : isVolumeTwo ? 'Volume II · Complete' : 'Volume I · Complete'}</p>
+    <h1 className="mega">{isVolumeThree
+      ? <><span className="vol2-title-line">THE INFINITE</span><br /><span className="glow">CONSEQUENCE</span></>
+      : isVolumeTwo ? <><span className="vol2-title-line">A Hollow</span><br /><span className="glow">Triumph</span></>
+        : <>The<br /><span className="glow">Beginning</span></>}</h1>
+    {live && <p className="views">{fmt(total)} total views</p>}
+    {isVolumeTwo || isVolumeThree
+      ? <div className="eps">{selectedEpisodes.map((e, i) => {
         const card = <>
           <div className="frame">{e.poster
             ? <Img src={e.poster} alt={`${e.title} poster`} ratio="2/3" />
@@ -172,7 +179,7 @@ export function Volume() {
         ? <a key={e.n} href={e.pdf} target="_blank" rel="noopener noreferrer" className={`ep e${i % 3}`} onMouseEnter={epSparks} onClick={() => { void hit(e.n) }}>{card}</a>
         : <Link key={e.n} to={`/read/${e.n}`} className={`ep e${i % 3}`} onMouseEnter={epSparks}>{card}</Link>
       })}</div>}
-    {!isVolumeTwo && <Feedback />}
+    {!isVolumeTwo && !isVolumeThree && <Feedback />}
   </section>
 }
 
@@ -185,6 +192,7 @@ export function Spinoff() {
       <Link to="/volume/1">Volume I</Link>
       <Link to="/volume/2">Volume II</Link>
       <Link to="/spinoff" className="active" aria-current="page">Spinoff</Link>
+      <Link to="/volume/3">Volume III</Link>
     </nav>
     <div className="spinoff-hero">
       <p className="label">Spinoff · Complete · 04 episodes</p>
@@ -278,6 +286,7 @@ export function Charts() {
   const rankedEpisodes = [
     ...episodes.map(episode => ({ episode, series: 'Volume I', episodeNumber: episode.n, kind: 'volume' as const })),
     ...volumeTwoEpisodes.filter(episode => episode.ready).map(episode => ({ episode, series: 'Volume II', episodeNumber: episode.n - 10, kind: 'volume' as const })),
+    ...volumeThreeEpisodes.filter(episode => episode.ready).map(episode => ({ episode, series: 'Volume III', episodeNumber: episode.n - 20, kind: 'volume' as const })),
     ...spinoffEpisodes.filter(episode => episode.ready).map(episode => ({ episode, series: 'Spinoff', episodeNumber: episode.episodeNumber, kind: 'spinoff' as const })),
   ].sort((a, b) => (views[b.episode.n] ?? 0) - (views[a.episode.n] ?? 0) || a.episode.n - b.episode.n).slice(0, 10)
 
@@ -289,7 +298,7 @@ export function Charts() {
       <ol className="episode-charts" aria-label="Episodes ranked by views">
         {rankedEpisodes.map(({ episode, series, episodeNumber, kind }, index) => {
           const label = `Read ${series}, episode ${episodeNumber}: ${episode.title}`
-          const readLink = (children: React.ReactNode, className?: string) => kind !== 'volume' || series === 'Volume II'
+          const readLink = (children: React.ReactNode, className?: string) => kind !== 'volume' || series !== 'Volume I'
             ? <a href={episode.pdf} target="_blank" rel="noopener noreferrer" aria-label={label} className={className} onClick={() => { void hit(episode.n) }}>{children}</a>
             : <Link to={`/read/${episode.n}`} aria-label={label} className={className}>{children}</Link>
           return (

@@ -9,7 +9,8 @@ import ep8 from './assets/posters/ep8.png'
 import ep9 from './assets/posters/ep9.png'
 const g = (o: Record<string, string>) => Object.entries(o).sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
 const all = import.meta.glob('./episodes/*/*.{jpg,jpeg,png,webp,avif}', { eager: true, query: '?url', import: 'default' }) as Record<string, string>
-const volumeTwoPosterFiles = import.meta.glob('./assets/posters/ep*.{png,jpg,jpeg,webp}', { eager: true, query: '?url', import: 'default' }) as Record<string, string>
+const volumePosterFiles = import.meta.glob('./assets/posters/ep*.{png,jpg,jpeg,webp}', { eager: true, query: '?url', import: 'default' }) as Record<string, string>
+const volumePoster = (n: number) => Object.entries(volumePosterFiles).find(([path]) => new RegExp(`/ep${n}\\.(png|jpe?g|webp)$`, 'i').test(path))?.[1]
 export const hero = Object.values(import.meta.glob('./assets/hero.*', { eager: true, query: '?url', import: 'default' }) as Record<string, string>)[0] as string | undefined
 const art = import.meta.glob('./characters/*.*', { eager: true, query: '?url', import: 'default' }) as Record<string, string>
 
@@ -27,12 +28,24 @@ export const episodes: Episode[] = [
 ]
 export const volumeTwoEpisodes: Episode[] = Array.from({ length: 9 }, (_, i) => {
   const n = i + 11
-  const poster = Object.entries(volumeTwoPosterFiles).find(([path]) => new RegExp(`/ep${n}\\.(png|jpe?g|webp)$`, 'i').test(path))?.[1]
+  const poster = volumePoster(n)
   return {
     n,
     title: i === 0 ? 'Rebuild Ashton' : i === 1 ? 'Past Joins Us' : i === 2 ? "MGen83'" : i === 3 ? 'BLACKOUT' : i === 4 ? 'THE COSMIC KEY' : i === 5 ? 'I AM TIME' : i === 6 ? 'APEX BREACH' : i === 7 ? 'HAZARD TALE' : 'TERROR SQUAD',
     desc: '',
     pdf: n === 12 ? '/episodes/12/ep2.pdf' : `/episodes/${n}/ep${n}.pdf`,
+    poster: poster ?? '',
+    ready: !!poster,
+  }
+})
+export const volumeThreeEpisodes: Episode[] = Array.from({ length: 9 }, (_, i) => {
+  const n = i + 21
+  const poster = volumePoster(n)
+  return {
+    n,
+    title: `Episode ${i + 1}`,
+    desc: '',
+    pdf: `/episodes/${n}/ep${n}.pdf`,
     poster: poster ?? '',
     ready: !!poster,
   }
@@ -61,7 +74,7 @@ export function episodeAssets(n: number) {
 export const volumes = [
   { n: 1, name: 'The Beginning', status: 'Complete', note: '09 episodes' },
   { n: 2, name: 'A Hollow Triumph', status: 'Complete', note: '09 episodes' },
-  { n: 3, name: 'Classified', status: 'Classified', note: '' },
+  { n: 3, name: 'THE INFINITE CONSEQUENCE', status: 'In Development', note: 'Episode 1 is out' },
   { n: 4, name: 'Classified', status: 'Classified', note: '' },
 ]
 export type Char = { slug: string; name: string; alias?: string; realName?: string; kind: 'guardian' | 'villain' | 'other'; artwork?: string; showOnHome?: boolean; role?: string; origin?: string; abilities?: string; affiliations?: string; first?: string; desc?: string }
