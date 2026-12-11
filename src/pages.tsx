@@ -5,6 +5,7 @@ import heroBg from './assets/hero.png'
 import cityBg from './assets/city-bg.jpeg'
 import rampageSpinoff from './assets/rampage spinoff.jpeg'
 import guardiansLineup from '../Guardians shitout.jpeg'
+import volumeThreePoster from '../Guardians Vol3 poster.jpeg'
 import universeMap from '../Syndicate universe worldmap.jpeg'
 import { getViews, hit, fmt, getNotes, postNote, Note, live, useMeta } from './lib'
 
@@ -80,7 +81,7 @@ export function Home() {
           : v.n === 2
             ? <Link key={v.n} to="/volume/2" className="vol vol2"><img src={heroBg} alt="" aria-hidden="true" className="vol2-poster" /><span className="label">Volume II · Complete</span><b className="big">{v.name}</b><span>{v.note} — read now →</span></Link>
             : v.n === 3
-              ? <Link key={v.n} to="/volume/3" className="vol vol3"><span className="label">Volume III · In Development</span><b className="big"><span>THE INFINITE</span><span className="glow">CONSEQUENCE</span></b><span>Episode 1 is out — read now →</span></Link>
+              ? <Link key={v.n} to="/volume/3" className="vol vol3"><img src={volumeThreePoster} alt="" aria-hidden="true" className="vol3-poster" /><span className="label">Volume III · In Development</span><b className="big"><span>THE INFINITE</span><span>CONSEQUENCE</span></b><span>Episode 1 is out — read now →</span></Link>
               : <div key={v.n} className="vol veil vol-classified"><span className="label">Volume {v.n}</span><b className="big">{v.status}</b><span>Coming soon</span></div>)}
       </div>
     </section>

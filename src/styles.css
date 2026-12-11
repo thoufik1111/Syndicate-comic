@@ -125,10 +125,12 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:aut
 .vol2>*:not(.vol2-poster){position:relative;z-index:2}
 .vol2-poster{position:absolute;inset:0;z-index:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 36%;filter:brightness(.74) contrast(1.05);opacity:.82;transition:transform .8s,filter .6s}
 .vol2:hover{background:var(--bg3)}.vol2:hover .vol2-poster{transform:scale(1.035);filter:brightness(.9) contrast(1.08)}.vol2 .big{font-size:clamp(2.3rem,4vw,4.5rem);color:var(--ac2)}
-.vol3{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 82% 18%,rgba(173,125,49,.19),transparent 42%),linear-gradient(120deg,transparent 35%,rgba(221,177,89,.07),transparent 78%),linear-gradient(135deg,#17130d,#0c0c0b 70%);border-top:1px solid rgba(221,177,89,.35)}
-.vol3 .big{display:grid;gap:.1em;font-size:clamp(2rem,3.8vw,4.1rem);line-height:.95;color:var(--ink)}
-.vol3 .big .glow{color:var(--ac2)}
-.vol3:hover{background-color:var(--bg3);box-shadow:inset 0 0 2rem rgba(221,177,89,.08)}
+.vol3{position:relative;isolation:isolate;overflow:hidden;background:#100f0c}
+.vol3::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(8,8,8,.8),rgba(8,8,8,.5) 52%,rgba(8,8,8,.24)),linear-gradient(to top,rgba(8,8,8,.78),transparent 65%)}
+.vol3>*:not(.vol3-poster){position:relative;z-index:2}
+.vol3-poster{position:absolute;inset:0;z-index:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 38%;filter:grayscale(.72) brightness(.58) contrast(1.08) sepia(.12);opacity:.74;transition:transform .8s,filter .6s}
+.vol3:hover{background:var(--bg3)}.vol3:hover .vol3-poster{transform:scale(1.035);filter:grayscale(.38) brightness(.78) contrast(1.08) sepia(.08)}
+.vol3 .big{display:grid;gap:.1em;font-size:clamp(2rem,3.8vw,4.1rem);line-height:.95;color:var(--ac2)}
 .vol2-title-line{white-space:nowrap}
 .vol-classified{min-width:0}
 .veil{background:repeating-linear-gradient(135deg,#0d0d0d 0 14px,#101010 14px 28px);color:var(--mute)}.veil .big{filter:blur(2.5px)}
