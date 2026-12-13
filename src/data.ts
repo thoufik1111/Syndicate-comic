@@ -43,7 +43,7 @@ export const volumeThreeEpisodes: Episode[] = Array.from({ length: 9 }, (_, i) =
   const poster = volumePoster(n)
   return {
     n,
-    title: i === 0 ? 'CENTRAL PIECE' : `Episode ${i + 1}`,
+    title: i === 0 ? 'CENTRAL PIECE' : i === 1 ? 'THE FRACTURE' : `Episode ${i + 1}`,
     desc: '',
     pdf: `/episodes/${n}/ep${n}.pdf`,
     poster: poster ?? '',
