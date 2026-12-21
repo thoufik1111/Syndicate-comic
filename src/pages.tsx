@@ -45,7 +45,7 @@ function useEpSparks() {
 }
 
 export function Home() {
-  useMeta('Home', 'Guardians Syndicate continues with Volume III: The Infinite Consequence. Its first four episodes are out, alongside the complete first two volumes and Masked Man spin-off.')
+  useMeta('Home', 'Guardians Syndicate continues with Volume III: The Infinite Consequence. Its first five episodes are out, alongside the complete first two volumes and Masked Man spin-off.')
   const [views] = useViews(), total = Object.values(views).reduce((a, b) => a + b, 0), bg = useRef<HTMLDivElement>(null)
   const homeGuardians = characters.filter(c => c.kind === 'guardian' && c.showOnHome !== false)
   useEffect(() => {
@@ -67,10 +67,10 @@ export function Home() {
     </section>
     <section className="sec intro"><Reveal>
       <h2 className="huge">Every hero has an origin.<br />Every villain has a reason.<br />Every war leaves <span className="glow">something behind.</span></h2>
-      <p className="lede">The story continues with Volume III. Explore its first four episodes alongside the complete first two volumes and the Masked Man spin-off, free to read here.</p>
+      <p className="lede">The story continues with Volume III. Explore its first five episodes alongside the complete first two volumes and the Masked Man spin-off, free to read here.</p>
     </Reveal>
       <dl className="stats">
-        {[['26', 'Episodes'], ['06', 'Guardians'], ['03', 'Volumes'], ['03', 'Universe']].map(([n, l]) => <div key={l}><dt>{n}</dt><dd>{l}</dd></div>)}
+        {[['27', 'Episodes'], ['06', 'Guardians'], ['03', 'Volumes'], ['03', 'Universe']].map(([n, l]) => <div key={l}><dt>{n}</dt><dd>{l}</dd></div>)}
       </dl>
       {live && total > 0 && <p className="label">{fmt(total)} total reads across the complete story</p>}
     </section>
@@ -133,7 +133,7 @@ export function Volume() {
   const isVolumeThree = v === '3'
   const selectedEpisodes = isVolumeThree ? volumeThreeEpisodes : isVolumeTwo ? volumeTwoEpisodes : episodes
   useMeta(isVolumeThree ? 'Volume III — The Infinite Consequence' : isVolumeTwo ? 'Volume II — A Hollow Triumph' : 'Volume I — The Beginning', isVolumeThree
-    ? 'Read the first four episodes of The Infinite Consequence, Volume III of Guardians Syndicate.'
+    ? 'Read the first five episodes of The Infinite Consequence, Volume III of Guardians Syndicate.'
     : isVolumeTwo ? 'Read all nine complete episodes of A Hollow Triumph, Volume II of Guardians Syndicate.'
       : 'Read all nine episodes of Guardians Syndicate Volume I: The Beginning.')
   if (v !== '1' && !isVolumeTwo && !isVolumeThree) return <section className="sec page"><h1 className="mega">Volume {v}</h1><p className="lede">{CLS}. Nothing is public yet.</p></section>

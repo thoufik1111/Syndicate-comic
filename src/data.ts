@@ -43,7 +43,7 @@ export const volumeThreeEpisodes: Episode[] = Array.from({ length: 9 }, (_, i) =
   const poster = volumePoster(n)
   return {
     n,
-    title: i === 0 ? 'CENTRAL PIECE' : i === 1 ? 'THE FRACTURE' : i === 2 ? 'TIME RETURNS' : i === 3 ? 'ANSWER ME' : `Episode ${i + 1}`,
+    title: i === 0 ? 'CENTRAL PIECE' : i === 1 ? 'THE FRACTURE' : i === 2 ? 'TIME RETURNS' : i === 3 ? 'ANSWER ME' : i === 4 ? 'FACE THE CONSEQUENCES' : `Episode ${i + 1}`,
     desc: '',
     pdf: `/episodes/${n}/ep${n}.pdf`,
     poster: poster ?? '',
@@ -74,7 +74,7 @@ export function episodeAssets(n: number) {
 export const volumes = [
   { n: 1, name: 'The Beginning', status: 'Complete', note: '09 episodes' },
   { n: 2, name: 'A Hollow Triumph', status: 'Complete', note: '09 episodes' },
-  { n: 3, name: 'THE INFINITE CONSEQUENCE', status: 'In Development', note: 'Episode 4 is out' },
+  { n: 3, name: 'THE INFINITE CONSEQUENCE', status: 'In Development', note: 'Episode 5 is out' },
   { n: 4, name: 'Classified', status: 'Classified', note: '' },
 ]
 export type Char = { slug: string; name: string; alias?: string; realName?: string; kind: 'guardian' | 'villain' | 'other'; artwork?: string; showOnHome?: boolean; role?: string; origin?: string; abilities?: string; affiliations?: string; first?: string; desc?: string }
