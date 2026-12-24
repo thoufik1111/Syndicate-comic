@@ -61,6 +61,36 @@ function Sparks() {
   return <canvas ref={c} id="sparks" aria-hidden="true" />
 }
 
+function ThemeMusic() {
+  const audio = useRef<HTMLAudioElement>(null)
+  const [playing, setPlaying] = useState(false)
+  const [error, setError] = useState(false)
+
+  const togglePlayback = () => {
+    const player = audio.current
+    if (!player) return
+    if (playing) {
+      player.pause()
+      player.currentTime = 0
+      return
+    }
+    setError(false)
+    player.play().catch(() => setError(true))
+  }
+
+  return <aside className="theme-player" aria-label="Website theme music">
+    <audio ref={audio} src="/audio/guardians-no-turning-back.mp3" loop preload="none"
+      onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
+      onError={() => { setPlaying(false); setError(true) }} />
+    <span className="theme-player-title">Guardians — No Turning Back</span>
+    <button type="button" className="theme-player-toggle" onClick={togglePlayback}
+      aria-label={playing ? 'Stop theme music' : 'Play theme music'}>
+      {playing ? 'Stop' : 'Play'}
+    </button>
+    {error && <span className="theme-player-error" role="status">Audio unavailable</span>}
+  </aside>
+}
+
 function Shell() {
   const [solid, setSolid] = useState(false), [open, setOpen] = useState(false), { pathname } = useLocation()
   useEffect(() => { const f = () => setSolid(scrollY > 40); f(); addEventListener('scroll', f, { passive: true }); return () => removeEventListener('scroll', f) }, [])
@@ -77,6 +107,7 @@ function Shell() {
       </nav>
       <button className="burger" aria-expanded={open} aria-label="Menu" onClick={() => setOpen(!open)}><i /><i /></button>
     </header>
+    <ThemeMusic />
     <main id="main" key={pathname.startsWith('/read') ? 'r' : pathname}>
       <Routes>
         <Route path="/" element={<Home />} /><Route path="/volume/:v" element={<Volume />} /><Route path="/spinoff" element={<Spinoff />} />

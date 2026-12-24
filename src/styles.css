@@ -22,6 +22,11 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:aut
 .nav nav a:not(.cta-s)::after{content:"";position:absolute;left:0;bottom:.3rem;height:1px;width:100%;background:var(--ac);transform:scaleX(0);transform-origin:left;transition:transform .35s}
 .nav nav a:hover::after,.nav nav a.active::after{transform:scaleX(1)}.cta-s{color:var(--ac)}
 .burger{display:none;background:none;border:0;width:48px;height:48px;cursor:pointer}.burger i{display:block;height:1px;background:var(--ink);margin:7px 12px}
+.theme-player{position:fixed;top:5rem;right:var(--pad);z-index:55;display:flex;align-items:center;gap:.8rem;max-width:calc(100vw - 2rem);padding:.55rem .65rem .55rem .9rem;border:1px solid rgba(201,162,75,.38);background:rgba(8,8,8,.88);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.theme-player-title{overflow:hidden;color:var(--ac2);font-size:.68rem;letter-spacing:.1em;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap}
+.theme-player-toggle{min-width:3.7rem;min-height:2rem;border:1px solid var(--ac);background:transparent;color:var(--ink);font:inherit;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
+.theme-player-toggle:hover{background:var(--ac);color:#080808}
+.theme-player-error{position:absolute;top:100%;right:0;padding:.3rem .5rem;background:var(--bg);color:#ffb4a8;font-size:.68rem}
 @media(max-width:860px){
 .burger{display:block;position:relative;z-index:70}
 .nav{z-index:60}
@@ -64,6 +69,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:aut
 .nav nav a:last-child{border-bottom:0}
 .nav nav a::after{display:none!important}
 .nav nav a:hover,.nav nav a.active{color:var(--ac2)}
+.theme-player{top:5rem;right:1.25rem}
 .nav nav a.active::before{
   content:"";
   display:inline-block;
@@ -81,6 +87,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:aut
   border-bottom:0!important;
 }
 }
+@media(max-width:380px){.theme-player{left:1.25rem;right:1.25rem}.theme-player-title{font-size:.61rem}}
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
 .hero-bg{position:absolute;inset:0;background:#080808;will-change:transform}
 .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;filter:grayscale(1) brightness(.28) contrast(1.3) sepia(.25);opacity:1}
