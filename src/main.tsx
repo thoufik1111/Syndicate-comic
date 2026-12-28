@@ -71,24 +71,23 @@ function ThemeMusic() {
     if (!player) return
     if (playing) {
       player.pause()
-      player.currentTime = 0
       return
     }
     setError(false)
     player.play().catch(() => setError(true))
   }
 
-  return <aside className="theme-player" aria-label="Website theme music">
+  return <div className="theme-player">
     <audio ref={audio} src="/audio/guardians-no-turning-back.mp3" loop preload="none"
       onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
       onError={() => { setPlaying(false); setError(true) }} />
-    <span className="theme-player-title">Guardians — No Turning Back</span>
+    <span className="theme-player-title">Theme · No Turning Back</span>
     <button type="button" className="theme-player-toggle" onClick={togglePlayback}
-      aria-label={playing ? 'Stop theme music' : 'Play theme music'}>
-      {playing ? 'Stop' : 'Play'}
+      aria-label={playing ? 'Pause theme music' : 'Play theme music'}>
+      {playing ? 'Ⅱ' : '▶'}
     </button>
     {error && <span className="theme-player-error" role="status">Audio unavailable</span>}
-  </aside>
+  </div>
 }
 
 function Shell() {
@@ -100,14 +99,16 @@ function Shell() {
     <Sparks />
     <a className="skip" href="#main">Skip to content</a>
     <header className={`nav ${solid || open ? 'solid' : ''}`}>
-      <Link to="/" className="logo">Guardians Syndicate</Link>
+      <div className="brand-stack">
+        <ThemeMusic />
+        <Link to="/" className="logo">Guardians Syndicate</Link>
+      </div>
       <nav className={open ? 'open' : ''} aria-label="Primary">
         {links.map(([to, t]) => <NavLink key={to} to={to} end={to === '/'}>{t}</NavLink>)}
         <Link to="/volume/2" className="cta-s">Read Volume II →</Link>
       </nav>
       <button className="burger" aria-expanded={open} aria-label="Menu" onClick={() => setOpen(!open)}><i /><i /></button>
     </header>
-    <ThemeMusic />
     <main id="main" key={pathname.startsWith('/read') ? 'r' : pathname}>
       <Routes>
         <Route path="/" element={<Home />} /><Route path="/volume/:v" element={<Volume />} /><Route path="/spinoff" element={<Spinoff />} />
